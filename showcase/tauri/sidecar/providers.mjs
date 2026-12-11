@@ -5,6 +5,11 @@
 import { AuthStorage, apiKeyStorageKeys, getModelsForProvider, providerStorageKeys } from '@kenkaiiii/gg-core';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
+// Fork addition: Mistral La Plateforme catalog, used when gg-core doesn't know the provider yet (see FORK-NOTES.md).
+import { MISTRAL_MODELS } from './mistral.mjs';
+
+/** Models of a provider: gg-core's catalog, or the fork's local catalog for Mistral. */
+export const modelsOf = (provider) => (provider === 'mistral' && !getModelsForProvider('mistral')?.length ? MISTRAL_MODELS : getModelsForProvider(provider));
 
 // Its folder (~/.gg) is made first: since data moved to ~/Jarvis nothing else makes it, and saving a key on a fresh
 // install failed on the lock file beside auth.json (E30, #121, #123).
@@ -15,7 +20,7 @@ export function openAuth(file) {
 }
 
 /** Jarvis reads screenshots, so a model that can't see images is never offered, picked or kept. */
-export const seesImages = (provider, id) => !!getModelsForProvider(provider).find((m) => m.id === id)?.supportsImages;
+export const seesImages = (provider, id) => !!modelsOf(provider).find((m) => m.id === id)?.supportsImages;
 
 /** The first of `prefer` that can run, else the first runnable model. prefer starts with the one last picked on the
  * provider, so signing out and back in (or a model that's briefly unavailable) doesn't drop it for the fast one (#94). */
@@ -31,6 +36,7 @@ export const KEY_LINKS = {
   glm: 'https://z.ai/manage-apikey/apikey-list', minimax: 'https://platform.minimax.io/console/keys', xiaomi: 'https://platform.xiaomimimo.com/',
   'xiaomi-credits': 'https://platform.xiaomimimo.com/', deepseek: 'https://platform.deepseek.com/api_keys', sakana: 'https://console.sakana.ai/',
   openrouter: 'https://openrouter.ai/settings/keys', huggingface: 'https://huggingface.co/settings/tokens',
+  mistral: 'https://console.mistral.ai/api-keys/',
   // One OpenCode Console makes the keys for both: Go is the subscription, OpenCode the pay-per-token credits.
   'opencode-go': 'https://opencode.ai/console', opencode: 'https://opencode.ai/console',
 };

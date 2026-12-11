@@ -1,0 +1,10 @@
+{
+  "voiceMode": "classic",
+  "provider": "mistral",
+  "model": "mistral-large-latest",
+  "voice": true,
+  "replies": "voice",
+  "tts": "voxtral",
+  "allowActions": false,
+  "secondBrain": { "root": "~/Notes" }
+}

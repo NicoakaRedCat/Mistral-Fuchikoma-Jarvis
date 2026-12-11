@@ -1,0 +1,6 @@
+{
+  "idle": "sprites/avatar-idle.png",
+  "thinking": "sprites/avatar-thinking.png",
+  "acting": "sprites/avatar-acting.png",
+  "alert": "sprites/avatar-alert.png"
+}
